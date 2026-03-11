@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>穿越古今——解开三星堆的神秘面纱</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+        
+        :root {
+            --primary-color: #b8860b;
+            --secondary-color: #8b4513;
+            --dark-color: #3c2a1e;
+            --light-color: #f5e8c8;
+            --accent-color: #daa520;
+            --bronze-color: #cd7f32;
+            --jade-color: #5a8d7f;
+            --earth-color: #a67c52;
+        }
+        
+        body {
+            background-color: #f9f5eb;
+            color: #333;
+            line-height: 1.6;
+            background-image: linear-gradient(to bottom, #f9f5eb, #e8dfca);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--dark-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--bronze-color);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent-color);
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--accent-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent-color);
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover::after, nav a.active::after {
+            width: 80%;
+            left: 10%;
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        .btn-login:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-register {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-register:hover {
+            background-color: #c69500;
+        }
+        
+        /* 主要内容区 */
+        .hero {
+            background: linear-gradient(rgba(60, 42, 30, 0.8), rgba(60, 42, 30, 0.9)), 
+                        url('https://images.unsplash.com/photo-1598974357801-cbca100e65d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 5px solid var(--bronze-color);
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        /* 页面容器 */
+        .page {
+            display: none;
+            min-height: 70vh;
+            padding: 2rem 0;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* 新闻部分 */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            border: 1px solid var(--light-color);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .news-image {
+            height: 180px;
+            background-color: var(--light-color);
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .news-content {
+            padding: 1.5rem;
+        }
+        
+        .news-date {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .news-excerpt {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* 文物部分 */
+        .artifacts-section {
+            margin-bottom: 3rem;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            display: flex;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 0 1.5rem;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .artifacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .artifact-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            border: 1px solid var(--light-color);
+        }
+        
+        .artifact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .artifact-image {
+            height: 200px;
+            background-color: var(--light-color);
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .artifact-content {
+            padding: 1.5rem;
+        }
+        
+        .artifact-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .artifact-desc {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* 创作者中心和UGC部分 */
+        .creator-section, .ugc-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            border: 1px solid var(--light-color);
+        }
+        
+        .login-prompt {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--light-color);
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .ugc-form {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            justify-self: start;
+        }
+        
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* 游戏部分 */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: center;
+            border: 1px solid var(--light-color);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .game-image {
+            height: 180px;
+            background-color: var(--light-color);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--bronze-color);
+        }
+        
+        .game-content {
+            padding: 1.5rem;
+        }
+        
+        .game-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .game-desc {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .play-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            width: 100%;
+        }
+        
+        .play-btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        /* 游戏界面 */
+        .game-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .game-header {
+            margin-bottom: 2rem;
+        }
+        
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .game-board {
+            margin: 0 auto;
+            background-color: var(--light-color);
+            position: relative;
+        }
+        
+        .game-controls {
+            margin-top: 2rem;
+        }
+        
+        /* 青铜小人样式 */
+        .bronze-man {
+            width: 20px;
+            height: 30px;
+            position: absolute;
+            z-index: 10;
+            transition: left 0.1s linear, top 0.1s linear;
+        }
+        
+        .bronze-man-body {
+            width: 20px;
+            height: 20px;
+            background-color: #b8860b;
+            border-radius: 50% 50% 40% 40%;
+            position: absolute;
+            top: 0;
+        }
+        
+        .bronze-man-head {
+            width: 16px;
+            height: 16px;
+            background-color: #b8860b;
+            border-radius: 50%;
+            position: absolute;
+            top: -8px;
+            left: 2px;
+        }
+        
+        .bronze-man-eye {
+            width: 4px;
+            height: 4px;
+            background-color: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+        }
+        
+        .bronze-man-eye.left {
+            left: 4px;
+        }
+        
+        .bronze-man-eye.right {
+            right: 4px;
+        }
+        
+        /* 吃豆人游戏样式 */
+        .pacman-board {
+            width: 400px;
+            height: 400px;
+            background-color: #000;
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .ghost {
+            width: 20px;
+            height: 20px;
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            transition: left 0.2s linear, top 0.2s linear;
+        }
+        
+        .ghost::before, .ghost::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background-color: white;
+            border-radius: 50%;
+            top: 5px;
+        }
+        
+        .ghost::before {
+            left: 3px;
+        }
+        
+        .ghost::after {
+            right: 3px;
+        }
+        
+        .dot {
+            width: 6px;
+            height: 6px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .wall {
+            background-color: #1a237e;
+            position: absolute;
+        }
+        
+        .power-pellet {
+            width: 12px;
+            height: 12px;
+            background-color: #ff0;
+            border-radius: 50%;
+            position: absolute;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        /* 横版跑酷游戏样式 */
+        .runner-container {
+            width: 600px;
+            height: 300px;
+            background: linear-gradient(to bottom, #87CEEB, #E0F7FF);
+            position: relative;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 2px solid #8B4513;
+            border-radius: 5px;
+        }
+        
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40px;
+            background-color: #8B4513;
+        }
+        
+        .runner-player {
+            width: 30px;
+            height: 50px;
+            position: absolute;
+            bottom: 40px;
+            left: 100px;
+            z-index: 10;
+            transition: bottom 0.3s;
+        }
+        
+        .runner-player-body {
+            width: 30px;
+            height: 40px;
+            background-color: #b8860b;
+            border-radius: 40% 40% 30% 30%;
+            position: absolute;
+            bottom: 0;
+        }
+        
+        .runner-player-head {
+            width: 24px;
+            height: 24px;
+            background-color: #b8860b;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 35px;
+            left: 3px;
+        }
+        
+        .runner-player-eye {
+            width: 6px;
+            height: 6px;
+            background-color: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 6px;
+        }
+        
+        .runner-player-eye.left {
+            left: 4px;
+        }
+        
+        .runner-player-eye.right {
+            right: 4px;
+        }
+        
+        .obstacle {
+            position: absolute;
+            bottom: 40px;
+            background-color: #8B4513;
+            z-index: 5;
+        }
+        
+        .obstacle.tall {
+            width: 20px;
+            height: 60px;
+        }
+        
+        .obstacle.wide {
+            width: 40px;
+            height: 30px;
+        }
+        
+        .artifact {
+            width: 20px;
+            height: 20px;
+            background-color: #B8860B;
+            border-radius: 50%;
+            position: absolute;
+            z-index: 5;
+            animation: float 2s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .cloud {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        /* 扫雷游戏 */
+        .mine-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 40px);
+            grid-template-rows: repeat(8, 40px);
+            gap: 2px;
+            margin: 0 auto;
+            background-color: #8b4513;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        
+        .mine-cell {
+            width: 40px;
+            height: 40px;
+            background-color: #d2b48c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+            user-select: none;
+        }
+        
+        .mine-cell.revealed {
+            background-color: #f5deb3;
+        }
+        
+        .mine-cell.mine {
+            background-color: #ff4444;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="black"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm-1.5 14.5l-1.41-1.41L7.5 15.5 6.09 14.09 4.5 15.5 3.09 14.09 4.5 12.5 3.09 11.09 4.5 9.5l1.41 1.41L7.5 9.5l1.41 1.41L10.5 9.5l1.41 1.41L13.5 9.5l1.41 1.41L16.5 9.5l1.41 1.41L19.5 9.5l1.41 1.41L20.5 12.5l-1.41 1.41L20.5 15.5l-1.41 1.41L17.5 15.5l-1.41 1.41L14.5 15.5l-1.41 1.41L11.5 15.5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 70%;
+        }
+        
+        .mine-cell.flag {
+            background-color: #90ee90;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="red"><path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 60%;
+        }
+        
+        /* 统计面板 */
+        .stats-panel {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            min-width: 200px;
+            border: 1px solid var(--light-color);
+        }
+        
+        .stats-panel h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            text-align: center;
+        }
+        
+        .stats-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stats-label {
+            color: #666;
+        }
+        
+        .stats-value {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+            border-top: 3px solid var(--bronze-color);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .news-grid, .artifacts-grid, .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-panel {
+                position: static;
+                margin-bottom: 2rem;
+            }
+            
+            .mine-grid {
+                grid-template-columns: repeat(8, 30px);
+                grid-template-rows: repeat(8, 30px);
+            }
+            
+            .mine-cell {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .pacman-board {
+                width: 300px;
+                height: 300px;
+            }
+            
+            .runner-container {
+                width: 400px;
+                height: 200px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .runner-container {
+                width: 300px;
+                height: 150px;
+            }
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h2 {
+            color: var(--dark-color);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .login-form, .register-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .form-tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .form-tab {
+            flex: 1;
+            padding: 0.8rem;
+            text-align: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            border-bottom: 2px solid transparent;
+        }
+        
+        .form-tab.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        /* 登录后的用户信息显示 */
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        /* 作品展示 */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .work-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            border: 1px solid var(--light-color);
+            cursor: pointer;
+        }
+        
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        
+        .work-image {
+            height: 180px;
+            background-color: var(--light-color);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--bronze-color);
+        }
+        
+        .work-content {
+            padding: 1.5rem;
+        }
+        
+        .work-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .work-author {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .work-desc {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* 作品详情模态框 */
+        .work-detail-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .work-detail-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .work-detail-image {
+            width: 100%;
+            height: 300px;
+            background-color: var(--light-color);
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--bronze-color);
+        }
+        
+        .work-detail-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .work-detail-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .work-detail-description {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .work-detail-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部导航 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-mask"></i>
+                    <h1>穿越古今——解开三星堆的神秘面纱</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="home">首页</a></li>
+                        <li><a href="#" class="nav-link" data-page="news">三星堆·新闻</a></li>
+                        <li><a href="#" class="nav-link" data-page="artifacts">三星堆·文物</a></li>
+                        <li><a href="#" class="nav-link" data-page="games">三星堆·趣游</a></li>
+                        <li><a href="#" class="nav-link" data-page="creator">创作者中心</a></li>
+                        <li><a href="#" class="nav-link" data-page="ugc">UGC模块</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">用</div>
+                        <span id="usernameDisplay">用户名</span>
+                    </div>
+                    <button class="btn btn-login" id="loginBtn">登录</button>
+                    <button class="btn btn-register" id="registerBtn">注册</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 统计面板 -->
+    <div class="stats-panel">
+        <h3>平台数据</h3>
+        <div class="stats-item">
+            <span class="stats-label">今日用户:</span>
+            <span class="stats-value" id="todayUsers">0</span>
+        </div>
+        <div class="stats-item">
+            <span class="stats-label">新增作品:</span>
+            <span class="stats-value" id="todayWorks">0</span>
+        </div>
+        <div class="stats-item">
+            <span class="stats-label">总用户数:</span>
+            <span class="stats-value" id="totalUsers">0</span>
+        </div>
+        <div class="stats-item">
+            <span class="stats-label">总作品数:</span>
+            <span class="stats-value" id="totalWorks">0</span>
+        </div>
+    </div>
+
+    <!-- 主要内容区 -->
+    <main>
+        <!-- 首页 -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <div class="container">
+                    <h2>探索神秘的古蜀文明</h2>
+                    <p>三星堆遗址是迄今在西南地区发现的范围最大、延续时间最长、文化内涵最丰富的古城、古国、古蜀文化遗址，被誉为"长江文明之源"。</p>
+                    <button class="btn btn-register" id="startExploring">开始探索</button>
+                </div>
+            </div>
+
+            <div class="container">
+                <h2 class="section-title">最新三星堆新闻</h2>
+                <div class="news-grid">
+                    <div class="news-card">
+                        <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="news-content">
+                            <div class="news-date" id="newsDate1">2023年10月15日</div>
+                            <h3 class="news-title" id="newsTitle1">三星堆遗址新发现祭祀坑出土文物超万件</h3>
+                            <p class="news-excerpt" id="newsExcerpt1">考古人员在三星堆遗址新发现6座祭祀坑，目前已出土金器、青铜器、玉器、象牙等珍贵文物超过1万件。</p>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1598974357801-cbca100e65d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="news-content">
+                            <div class="news-date" id="newsDate2">2023年9月28日</div>
+                            <h3 class="news-title" id="newsTitle2">三星堆博物馆新馆正式对外开放</h3>
+                            <p class="news-excerpt" id="newsExcerpt2">三星堆博物馆新馆建筑面积5.5万平方米，展出文物1500余件（套），设有"世纪逐梦"、"巍然王都"、"天地人神"三大展区。</p>
+                        </div>
+                    </div>
+                    <div class="news-card">
+                        <div class="news-image" style="background-image: url('https://images.unsplash.com/photo-1547981609-4b6aff65c445?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80')"></div>
+                        <div class="news-content">
+                            <div class="news-date" id="newsDate3">2023年8月20日</div>
+                            <h3 class="news-title" id="newsTitle3">三星堆文化国际学术研讨会成功举办</h3>
+                            <p class="news-excerpt" id="newsExcerpt3">来自全球20多个国家和地区的200多位学者参加了此次研讨会，共同探讨三星堆文化的源流及其在中华文明和世界文明史上的地位。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新闻页面 -->
+        <section id="news" class="page">
+            <div class="container">
+                <h2 class="section-title">三星堆·新闻</h2>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索新闻...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="news-grid">
+                    <!-- 新闻内容将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 文物页面 -->
+        <section id="artifacts" class="page">
+            <div class="container">
+                <h2 class="section-title">三星堆·文物</h2>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索文物名称或关键词...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="artifacts-grid">
+                    <!-- 文物内容将通过JavaScript动态加载 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 游戏页面 -->
+        <section id="games" class="page">
+            <div class="container">
+                <h2 class="section-title">三星堆·趣游</h2>
+                <div class="games-grid">
+                    <div class="game-card">
+                        <div class="game-image">
+                            <i class="fas fa-digging-tool"></i>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">青铜面具挖掘</h3>
+                            <p class="game-desc">扫雷形式的挖掘游戏，挖掘青铜面具，解锁三星堆文物</p>
+                            <button class="play-btn" data-game="mine">开始游戏</button>
+                        </div>
+                    </div>
+                    <div class="game-card">
+                        <div class="game-image">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">古蜀勇士闯关</h3>
+                            <p class="game-desc">青铜小人吃豆人形式闯关游戏，收集三星堆文物，避开幽灵</p>
+                            <button class="play-btn" data-game="pacman">开始游戏</button>
+                        </div>
+                    </div>
+                    <div class="game-card">
+                        <div class="game-image">
+                            <i class="fas fa-person-running"></i>
+                        </div>
+                        <div class="game-content">
+                            <h3 class="game-title">青铜勇士跑酷</h3>
+                            <p class="game-desc">横版跑酷游戏，按空格键跳跃躲避障碍，收集文物</p>
+                            <button class="play-btn" data-game="runner">开始游戏</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 游戏详情页面 -->
+        <section id="game-detail" class="page">
+            <div class="container">
+                <div class="game-container">
+                    <div class="game-header">
+                        <h2 id="gameTitle">青铜面具挖掘</h2>
+                        <p id="gameDescription">挖掘青铜面具，解锁三星堆文物</p>
+                    </div>
+                    <div class="game-stats">
+                        <div class="stat">
+                            <div class="stat-value" id="score">0</div>
+                            <div class="stat-label">分数</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="level">1</div>
+                            <div class="stat-label">关卡</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="artifactsUnlocked">0/5</div>
+                            <div class="stat-label">文物解锁</div>
+                        </div>
+                    </div>
+                    <div class="game-board" id="gameBoard">
+                        <!-- 游戏内容将通过JavaScript动态生成 -->
+                    </div>
+                    <div class="game-controls">
+                        <button class="btn btn-register" id="backToGames">返回游戏列表</button>
+                        <button class="btn btn-submit" id="restartGame">重新开始</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 创作者中心 -->
+        <section id="creator" class="page">
+            <div class="container">
+                <h2 class="section-title">创作者中心</h2>
+                <div class="login-prompt" id="creatorLoginPrompt">
+                    <h3>登录后访问创作者中心</h3>
+                    <p>登录后您可以查看其他创作者的作品，并上传自己的三星堆相关作品。</p>
+                    <button class="btn btn-register" id="creatorLoginBtn">立即登录</button>
+                </div>
+                <div id="creatorContent" style="display: none;">
+                    <div class="works-grid" id="worksGrid">
+                        <!-- 作品内容将通过JavaScript动态加载 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UGC模块 -->
+        <section id="ugc" class="page">
+            <div class="container">
+                <h2 class="section-title">UGC模块</h2>
+                <div class="login-prompt" id="ugcLoginPrompt">
+                    <h3>登录后参与UGC创作</h3>
+                    <p>登录后您可以参与三星堆相关的创作活动，上传作文、PPT、图片、视频等多种类型的作品。</p>
+                    <button class="btn btn-register" id="ugcLoginBtn">立即登录</button>
+                </div>
+                <div class="ugc-form" id="ugcContent" style="display: none;">
+                    <h3>上传您的作品</h3>
+                    <div class="form-group">
+                        <label for="work-title">作品标题</label>
+                        <input type="text" id="work-title" placeholder="请输入作品标题">
+                    </div>
+                    <div class="form-group">
+                        <label for="work-type">作品类型</label>
+                        <select id="work-type">
+                            <option value="article">文章/作文</option>
+                            <option value="ppt">PPT演示文稿</option>
+                            <option value="image">图片</option>
+                            <option value="video">视频</option>
+                            <option value="audio">音频</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="work-description">作品描述</label>
+                        <textarea id="work-description" placeholder="请描述您的作品内容..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="work-file">上传文件</label>
+                        <input type="file" id="work-file">
+                    </div>
+                    <button class="btn-submit" id="submitWork">提交作品</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 登录/注册模态框 -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="authModalTitle">用户登录</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="form-tabs">
+                <button class="form-tab active" data-form="login">登录</button>
+                <button class="form-tab" data-form="register">注册</button>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="请输入密码">
+                </div>
+                <button type="button" class="btn-submit" id="doLogin">登录</button>
+            </form>
+            <form class="register-form" id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label for="reg-username">用户名</label>
+                    <input type="text" id="reg-username" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">密码</label>
+                    <input type="password" id="reg-password" placeholder="请输入密码">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password-confirm">确认密码</label>
+                    <input type="password" id="reg-password-confirm" placeholder="请再次输入密码">
+                </div>
+                <button type="button" class="btn-submit" id="doRegister">注册</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 作品详情模态框 -->
+    <div class="work-detail-modal" id="workDetailModal">
+        <div class="work-detail-content">
+            <div class="work-detail-image" id="workDetailImage">
+                <i class="fas fa-file-alt"></i>
+            </div>
+            <h2 class="work-detail-title" id="workDetailTitle">作品标题</h2>
+            <div class="work-detail-meta">
+                <span id="workDetailAuthor">作者：</span>
+                <span id="workDetailDate">上传时间：</span>
+            </div>
+            <div class="work-detail-description" id="workDetailDescription">
+                作品描述内容
+            </div>
+            <div class="work-detail-actions">
+                <button class="btn btn-login" id="closeWorkDetail">关闭</button>
+                <button class="btn btn-register" id="downloadWork">下载作品</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>关于我们</h3>
+                    <p>致力于三星堆文化的传播与推广，让更多人了解神秘的古蜀文明。</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="home">首页</a></li>
+                        <li><a href="#" class="nav-link" data-page="news">三星堆新闻</a></li>
+                        <li><a href="#" class="nav-link" data-page="artifacts">三星堆文物</a></li>
+                        <li><a href="#" class="nav-link" data-page="games">三星堆趣游</a></li>
+                        <li><a href="#" class="nav-link" data-page="creator">创作者中心</a></li>
+                        <li><a href="#" class="nav-link" data-page="ugc">UGC模块</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> 3486259248@qq.com</li>
+                        <li><i class="fas fa-phone"></i> 18981077163</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 四川省广汉市三星堆遗址</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 穿越古今——解开三星堆的神秘面纱 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 页面切换功能
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                
+                // 更新导航激活状态
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // 隐藏所有页面
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // 显示目标页面
+                document.getElementById(pageId).classList.add('active');
+                
+                // 如果是游戏页面，初始化游戏列表
+                if (pageId === 'games') {
+                    initGames();
+                }
+                
+                // 如果是新闻页面，加载新闻
+                if (pageId === 'news') {
+                    loadNews();
+                }
+                
+                // 如果是文物页面，加载文物
+                if (pageId === 'artifacts') {
+                    loadArtifacts();
+                }
+                
+                // 如果是创作者中心，检查登录状态
+                if (pageId === 'creator') {
+                    checkLoginForCreator();
+                }
+                
+                // 如果是UGC模块，检查登录状态
+                if (pageId === 'ugc') {
+                    checkLoginForUGC();
+                }
+            });
+        });
+
+        // 开始探索按钮
+        document.getElementById('startExploring').addEventListener('click', function() {
+            document.querySelectorAll('.nav-link').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector('.nav-link[data-page="games"]').classList.add('active');
+            
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('games').classList.add('active');
+            
+            initGames();
+        });
+
+        // 用户认证功能
+        const authModal = document.getElementById('authModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const closeModal = document.querySelector('.close-modal');
+        const doLogin = document.getElementById('doLogin');
+        const doRegister = document.getElementById('doRegister');
+        const userInfo = document.querySelector('.user-info');
+        const usernameDisplay = document.getElementById('usernameDisplay');
+        const userAvatar = document.getElementById('userAvatar');
+        const formTabs = document.querySelectorAll('.form-tab');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const authModalTitle = document.getElementById('authModalTitle');
+
+        // 初始化用户数据
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let works = JSON.parse(localStorage.getItem('works')) || [];
+        let stats = JSON.parse(localStorage.getItem('stats')) || {
+            todayUsers: 0,
+            todayWorks: 0,
+            totalUsers: 0,
+            totalWorks: 0,
+            lastReset: new Date().toDateString()
+        };
+
+        // 检查是否需要重置今日数据
+        if (stats.lastReset !== new Date().toDateString()) {
+            stats.todayUsers = 0;
+            stats.todayWorks = 0;
+            stats.lastReset = new Date().toDateString();
+            localStorage.setItem('stats', JSON.stringify(stats));
+        }
+
+        // 更新统计面板
+        function updateStats() {
+            document.getElementById('todayUsers').textContent = stats.todayUsers;
+            document.getElementById('todayWorks').textContent = stats.todayWorks;
+            document.getElementById('totalUsers').textContent = stats.totalUsers;
+            document.getElementById('totalWorks').textContent = stats.totalWorks;
+        }
+
+        // 初始化页面
+        function initPage() {
+            updateStats();
+            
+            // 检查用户登录状态
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userInfo.style.display = 'flex';
+                usernameDisplay.textContent = currentUser.username;
+                userAvatar.textContent = currentUser.username.charAt(0);
+                
+                // 更新创作者中心和UGC模块内容
+                document.getElementById('creatorLoginPrompt').style.display = 'none';
+                document.getElementById('creatorContent').style.display = 'block';
+                document.getElementById('ugcLoginPrompt').style.display = 'none';
+                document.getElementById('ugcContent').style.display = 'grid';
+                
+                // 加载创作者中心的作品
+                loadWorks();
+            }
+            
+            // 加载首页新闻
+            loadHomeNews();
+        }
+
+        // 加载首页新闻
+        function loadHomeNews() {
+            // 模拟实时新闻更新
+            const newsTitles = [
+                "三星堆遗址新发现祭祀坑出土文物超万件",
+                "三星堆博物馆新馆正式对外开放",
+                "三星堆文化国际学术研讨会成功举办",
+                "三星堆文物亮相国际文化遗产展",
+                "考古专家解读三星堆青铜器制作工艺",
+                "三星堆数字博物馆项目启动"
+            ];
+            
+            const newsDates = [
+                "2023年10月15日",
+                "2023年9月28日",
+                "2023年8月20日",
+                "2023年7月12日",
+                "2023年6月5日",
+                "2023年5月18日"
+            ];
+            
+            const newsExcerpts = [
+                "考古人员在三星堆遗址新发现6座祭祀坑，目前已出土金器、青铜器、玉器、象牙等珍贵文物超过1万件。",
+                "三星堆博物馆新馆建筑面积5.5万平方米，展出文物1500余件（套），设有'世纪逐梦'、'巍然王都'、'天地人神'三大展区。",
+                "来自全球20多个国家和地区的200多位学者参加了此次研讨会，共同探讨三星堆文化的源流及其在中华文明和世界文明史上的地位。",
+                "三星堆精选文物在国际文化遗产展上展出，吸引了大量国际观众，进一步提升了三星堆文化的国际影响力。",
+                "考古专家通过现代科技手段分析三星堆青铜器，揭示了古蜀国先进的青铜铸造技术和独特的艺术风格。",
+                "三星堆数字博物馆项目正式启动，将通过虚拟现实、增强现实等技术让观众沉浸式体验三星堆文化。"
+            ];
+            
+            // 随机选择3条新闻显示在首页
+            const indices = [];
+            while (indices.length < 3) {
+                const randomIndex = Math.floor(Math.random() * newsTitles.length);
+                if (!indices.includes(randomIndex)) {
+                    indices.push(randomIndex);
+                }
+            }
+            
+            document.getElementById('newsTitle1').textContent = newsTitles[indices[0]];
+            document.getElementById('newsDate1').textContent = newsDates[indices[0]];
+            document.getElementById('newsExcerpt1').textContent = newsExcerpts[indices[0]];
+            
+            document.getElementById('newsTitle2').textContent = newsTitles[indices[1]];
+            document.getElementById('newsDate2').textContent = newsDates[indices[1]];
+            document.getElementById('newsExcerpt2').textContent = newsExcerpts[indices[1]];
+            
+            document.getElementById('newsTitle3').textContent = newsTitles[indices[2]];
+            document.getElementById('newsDate3').textContent = newsDates[indices[2]];
+            document.getElementById('newsExcerpt3').textContent = newsExcerpts[indices[2]];
+        }
+
+        // 加载新闻页面
+        function loadNews() {
+            const newsGrid = document.querySelector('#news .news-grid');
+            newsGrid.innerHTML = '';
+            
+            const newsData = [
+                {
+                    title: "三星堆遗址新发现祭祀坑出土文物超万件",
+                    date: "2023年10月15日",
+                    excerpt: "考古人员在三星堆遗址新发现6座祭祀坑，目前已出土金器、青铜器、玉器、象牙等珍贵文物超过1万件。",
+                    image: "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    title: "三星堆博物馆新馆正式对外开放",
+                    date: "2023年9月28日",
+                    excerpt: "三星堆博物馆新馆建筑面积5.5万平方米，展出文物1500余件（套），设有'世纪逐梦'、'巍然王都'、'天地人神'三大展区。",
+                    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    title: "三星堆文化国际学术研讨会成功举办",
+                    date: "2023年8月20日",
+                    excerpt: "来自全球20多个国家和地区的200多位学者参加了此次研讨会，共同探讨三星堆文化的源流及其在中华文明和世界文明史上的地位。",
+                    image: "https://images.unsplash.com/photo-1547981609-4b6aff65c445?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    title: "三星堆文物亮相国际文化遗产展",
+                    date: "2023年7月12日",
+                    excerpt: "三星堆精选文物在国际文化遗产展上展出，吸引了大量国际观众，进一步提升了三星堆文化的国际影响力。",
+                    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    title: "考古专家解读三星堆青铜器制作工艺",
+                    date: "2023年6月5日",
+                    excerpt: "考古专家通过现代科技手段分析三星堆青铜器，揭示了古蜀国先进的青铜铸造技术和独特的艺术风格。",
+                    image: "https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    title: "三星堆数字博物馆项目启动",
+                    date: "2023年5月18日",
+                    excerpt: "三星堆数字博物馆项目正式启动，将通过虚拟现实、增强现实等技术让观众沉浸式体验三星堆文化。",
+                    image: "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                }
+            ];
+            
+            newsData.forEach(news => {
+                const newsCard = document.createElement('div');
+                newsCard.className = 'news-card';
+                newsCard.innerHTML = `
+                    <div class="news-image" style="background-image: url('${news.image}')"></div>
+                    <div class="news-content">
+                        <div class="news-date">${news.date}</div>
+                        <h3 class="news-title">${news.title}</h3>
+                        <p class="news-excerpt">${news.excerpt}</p>
+                    </div>
+                `;
+                newsGrid.appendChild(newsCard);
+            });
+        }
+
+        // 加载文物页面
+        function loadArtifacts() {
+            const artifactsGrid = document.querySelector('#artifacts .artifacts-grid');
+            artifactsGrid.innerHTML = '';
+            
+            const artifactsData = [
+                {
+                    name: "青铜立人像",
+                    desc: "通高2.62米，重180公斤，距今已有3000多年历史，是世界上现存最高、最完整的青铜立人像。",
+                    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    name: "黄金面具",
+                    desc: "宽约23厘米，高约28厘米，重约280克，含金量约85%，是目前中国商周时期发现的最大黄金面具。",
+                    image: "https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    name: "青铜神树",
+                    desc: "高3.96米，由底座、树身和龙三部分组成，是中国迄今为止发现的最大的青铜文物。",
+                    image: "https://images.unsplash.com/photo-1567767292278-a4f21aa2d36e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    name: "纵目面具",
+                    desc: "面具双眼呈柱状向前凸出16.5厘米，双耳向两侧充分展开，造型神秘诡谲，被推测为蜀族始祖蚕丛的形象。",
+                    image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    name: "太阳轮",
+                    desc: "直径约85厘米，形似汽车方向盘，是三星堆出土文物中最神秘的器物之一，可能与古蜀国太阳崇拜有关。",
+                    image: "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                },
+                {
+                    name: "青铜大鸟头",
+                    desc: "高40.3厘米，出土于三星堆二号祭祀坑，造型奇特，可能与古蜀国的鸟崇拜有关。",
+                    image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+                }
+            ];
+            
+            artifactsData.forEach(artifact => {
+                const artifactCard = document.createElement('div');
+                artifactCard.className = 'artifact-card';
+                artifactCard.innerHTML = `
+                    <div class="artifact-image" style="background-image: url('${artifact.image}')"></div>
+                    <div class="artifact-content">
+                        <h3 class="artifact-name">${artifact.name}</h3>
+                        <p class="artifact-desc">${artifact.desc}</p>
+                    </div>
+                `;
+                artifactsGrid.appendChild(artifactCard);
+            });
+        }
+
+        // 加载创作者中心作品
+        function loadWorks() {
+            const worksGrid = document.querySelector('#creator .works-grid');
+            worksGrid.innerHTML = '';
+            
+            if (works.length === 0) {
+                worksGrid.innerHTML = '<p>暂无作品，快去UGC模块上传您的作品吧！</p>';
+                return;
+            }
+            
+            works.forEach(work => {
+                const workCard = document.createElement('div');
+                workCard.className = 'work-card';
+                workCard.dataset.workId = work.id;
+                workCard.innerHTML = `
+                    <div class="work-image">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div class="work-content">
+                        <h3 class="work-title">${work.title}</h3>
+                        <div class="work-author">作者: ${work.author}</div>
+                        <p class="work-desc">${work.description}</p>
+                    </div>
+                `;
+                worksGrid.appendChild(workCard);
+                
+                // 添加点击事件，查看作品详情
+                workCard.addEventListener('click', () => {
+                    showWorkDetail(work);
+                });
+            });
+        }
+
+        // 显示作品详情
+        function showWorkDetail(work) {
+            const modal = document.getElementById('workDetailModal');
+            const workDetailImage = document.getElementById('workDetailImage');
+            const workDetailTitle = document.getElementById('workDetailTitle');
+            const workDetailAuthor = document.getElementById('workDetailAuthor');
+            const workDetailDate = document.getElementById('workDetailDate');
+            const workDetailDescription = document.getElementById('workDetailDescription');
+            
+            // 根据作品类型设置图标
+            let iconClass = 'fas fa-file-alt';
+            switch(work.type) {
+                case 'image':
+                    iconClass = 'fas fa-image';
+                    break;
+                case 'video':
+                    iconClass = 'fas fa-video';
+                    break;
+                case 'audio':
+                    iconClass = 'fas fa-music';
+                    break;
+                case 'ppt':
+                    iconClass = 'fas fa-file-powerpoint';
+                    break;
+            }
+            
+            workDetailImage.innerHTML = `<i class="${iconClass}"></i>`;
+            workDetailTitle.textContent = work.title;
+            workDetailAuthor.textContent = `作者：${work.author}`;
+            workDetailDate.textContent = `上传时间：${new Date(work.createdAt).toLocaleDateString()}`;
+            workDetailDescription.textContent = work.description;
+            
+            modal.style.display = 'flex';
+        }
+
+        // 检查创作者中心登录状态
+        function checkLoginForCreator() {
+            if (!currentUser) {
+                document.getElementById('creatorLoginPrompt').style.display = 'block';
+                document.getElementById('creatorContent').style.display = 'none';
+            } else {
+                document.getElementById('creatorLoginPrompt').style.display = 'none';
+                document.getElementById('creatorContent').style.display = 'block';
+                loadWorks();
+            }
+        }
+
+        // 检查UGC模块登录状态
+        function checkLoginForUGC() {
+            if (!currentUser) {
+                document.getElementById('ugcLoginPrompt').style.display = 'block';
+                document.getElementById('ugcContent').style.display = 'none';
+            } else {
+                document.getElementById('ugcLoginPrompt').style.display = 'none';
+                document.getElementById('ugcContent').style.display = 'grid';
+            }
+        }
+
+        // 初始化游戏
+        function initGames() {
+            document.querySelectorAll('.play-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const gameType = this.getAttribute('data-game');
+                    startGame(gameType);
+                });
+            });
+        }
+
+        // 开始游戏
+        function startGame(gameType) {
+            // 切换到游戏详情页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('game-detail').classList.add('active');
+            
+            // 根据游戏类型设置游戏内容
+            const gameTitle = document.getElementById('gameTitle');
+            const gameDescription = document.getElementById('gameDescription');
+            const gameBoard = document.getElementById('gameBoard');
+            
+            // 重置游戏状态
+            document.getElementById('score').textContent = '0';
+            document.getElementById('level').textContent = '1';
+            document.getElementById('artifactsUnlocked').textContent = '0/5';
+            
+            switch(gameType) {
+                case 'mine':
+                    gameTitle.textContent = '青铜面具挖掘';
+                    gameDescription.textContent = '挖掘青铜面具，解锁三星堆文物';
+                    initMineGame(gameBoard);
+                    break;
+                case 'pacman':
+                    gameTitle.textContent = '古蜀勇士闯关';
+                    gameDescription.textContent = '收集三星堆文物，避开幽灵';
+                    initPacmanGame(gameBoard);
+                    break;
+                case 'runner':
+                    gameTitle.textContent = '青铜勇士跑酷';
+                    gameDescription.textContent = '按空格键跳跃躲避障碍，收集文物';
+                    initRunnerGame(gameBoard);
+                    break;
+            }
+        }
+
+        // 扫雷游戏变量
+        let mineGame = {
+            grid: [],
+            mines: 10,
+            flags: 0,
+            revealed: 0,
+            totalCells: 64,
+            gameOver: false,
+            artifactsUnlocked: 0
+        };
+
+        // 初始化扫雷游戏
+        function initMineGame(board) {
+            board.innerHTML = '';
+            mineGame.grid = [];
+            mineGame.flags = 0;
+            mineGame.revealed = 0;
+            mineGame.gameOver = false;
+            mineGame.artifactsUnlocked = 0;
+            
+            // 创建游戏网格
+            const grid = document.createElement('div');
+            grid.className = 'mine-grid';
+            
+            // 初始化网格数据
+            for (let i = 0; i < 8; i++) {
+                mineGame.grid[i] = [];
+                for (let j = 0; j < 8; j++) {
+                    mineGame.grid[i][j] = {
+                        isMine: false,
+                        isRevealed: false,
+                        isFlagged: false,
+                        adjacentMines: 0
+                    };
+                    
+                    const cell = document.createElement('div');
+                    cell.className = 'mine-cell';
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+                    
+                    // 左键点击 - 揭示格子
+                    cell.addEventListener('click', function() {
+                        if (mineGame.gameOver) return;
+                        revealCell(parseInt(this.dataset.row), parseInt(this.dataset.col));
+                    });
+                    
+                    // 右键点击 - 标记旗帜
+                    cell.addEventListener('contextmenu', function(e) {
+                        e.preventDefault();
+                        if (mineGame.gameOver) return;
+                        toggleFlag(parseInt(this.dataset.row), parseInt(this.dataset.col));
+                    });
+                    
+                    grid.appendChild(cell);
+                }
+            }
+            
+            board.appendChild(grid);
+            
+            // 随机放置地雷
+            placeMines();
+            
+            // 计算每个格子周围的地雷数
+            calculateAdjacentMines();
+        }
+
+        // 放置地雷
+        function placeMines() {
+            let minesPlaced = 0;
+            while (minesPlaced < mineGame.mines) {
+                const row = Math.floor(Math.random() * 8);
+                const col = Math.floor(Math.random() * 8);
+                
+                if (!mineGame.grid[row][col].isMine) {
+                    mineGame.grid[row][col].isMine = true;
+                    minesPlaced++;
+                }
+            }
+        }
+
+        // 计算相邻地雷
+        function calculateAdjacentMines() {
+            for (let i = 0; i < 8; i++) {
+                for (let j = 0; j < 8; j++) {
+                    if (!mineGame.grid[i][j].isMine) {
+                        let count = 0;
+                        
+                        // 检查周围8个格子
+                        for (let dx = -1; dx <= 1; dx++) {
+                            for (let dy = -1; dy <= 1; dy++) {
+                                const newRow = i + dx;
+                                const newCol = j + dy;
+                                
+                                if (newRow >= 0 && newRow < 8 && newCol >= 0 && newCol < 8) {
+                                    if (mineGame.grid[newRow][newCol].isMine) {
+                                        count++;
+                                    }
+                                }
+                            }
+                        }
+                        
+                        mineGame.grid[i][j].adjacentMines = count;
+                    }
+                }
+            }
+        }
+
+        // 揭示格子
+        function revealCell(row, col) {
+            const cell = mineGame.grid[row][col];
+            const cellElement = document.querySelector(`.mine-cell[data-row="${row}"][data-col="${col}"]`);
+            
+            if (cell.isRevealed || cell.isFlagged || mineGame.gameOver) return;
+            
+            cell.isRevealed = true;
+            cellElement.classList.add('revealed');
+            mineGame.revealed++;
+            
+            if (cell.isMine) {
+                // 踩到地雷，游戏结束
+                cellElement.classList.add('mine');
+                mineGame.gameOver = true;
+                alert('游戏结束！你挖到了青铜面具！');
+                return;
+            }
+            
+            // 显示周围地雷数
+            if (cell.adjacentMines > 0) {
+                cellElement.textContent = cell.adjacentMines;
+                
+                // 根据数字设置不同颜色
+                const colors = ['', 'blue', 'green', 'red', 'purple', 'maroon', 'turquoise', 'black', 'gray'];
+                cellElement.style.color = colors[cell.adjacentMines];
+            } else {
+                // 如果是0，递归揭示周围的格子
+                for (let dx = -1; dx <= 1; dx++) {
+                    for (let dy = -1; dy <= 1; dy++) {
+                        const newRow = row + dx;
+                        const newCol = col + dy;
+                        
+                        if (newRow >= 0 && newRow < 8 && newCol >= 0 && newCol < 8) {
+                            revealCell(newRow, newCol);
+                        }
+                    }
+                }
+            }
+            
+            // 更新分数
+            document.getElementById('score').textContent = mineGame.revealed * 10;
+            
+            // 检查是否获胜
+            if (mineGame.revealed === mineGame.totalCells - mineGame.mines) {
+                mineGame.gameOver = true;
+                mineGame.artifactsUnlocked++;
+                document.getElementById('artifactsUnlocked').textContent = `${mineGame.artifactsUnlocked}/5`;
+                alert('恭喜！你成功挖掘了所有文物碎片！解锁了一件三星堆文物！');
+            }
+            
+            // 每揭示10个格子解锁一件文物
+            if (mineGame.revealed % 10 === 0 && mineGame.revealed > 0 && mineGame.artifactsUnlocked < 5) {
+                mineGame.artifactsUnlocked++;
+                document.getElementById('artifactsUnlocked').textContent = `${mineGame.artifactsUnlocked}/5`;
+                alert(`恭喜！你解锁了第${mineGame.artifactsUnlocked}件三星堆文物！`);
+            }
+        }
+
+        // 切换旗帜标记
+        function toggleFlag(row, col) {
+            const cell = mineGame.grid[row][col];
+            const cellElement = document.querySelector(`.mine-cell[data-row="${row}"][data-col="${col}"]`);
+            
+            if (cell.isRevealed) return;
+            
+            if (cell.isFlagged) {
+                cell.isFlagged = false;
+                cellElement.classList.remove('flag');
+                mineGame.flags--;
+            } else {
+                cell.isFlagged = true;
+                cellElement.classList.add('flag');
+                mineGame.flags++;
+            }
+        }
+
+        // 吃豆人游戏变量
+        let pacmanGame = {
+            player: { x: 1, y: 1, direction: 'right' },
+            ghosts: [],
+            dots: [],
+            powerPellets: [],
+            walls: [],
+            score: 0,
+            level: 1,
+            artifactsUnlocked: 0,
+            gameOver: false,
+            powerMode: false,
+            powerModeTimer: null
+        };
+
+        // 初始化吃豆人游戏
+        function initPacmanGame(board) {
+            board.innerHTML = '';
+            pacmanGame = {
+                player: { x: 1, y: 1, direction: 'right' },
+                ghosts: [],
+                dots: [],
+                powerPellets: [],
+                walls: [],
+                score: 0,
+                level: 1,
+                artifactsUnlocked: 0,
+                gameOver: false,
+                powerMode: false,
+                powerModeTimer: null
+            };
+            
+            const gameBoard = document.createElement('div');
+            gameBoard.className = 'pacman-board';
+            gameBoard.id = 'pacmanBoard';
+            
+            // 创建迷宫
+            createMaze(gameBoard);
+            
+            // 创建玩家
+            createPacmanPlayer(gameBoard);
+            
+            // 创建幽灵
+            createPacmanGhosts(gameBoard);
+            
+            // 创建豆子和能量豆
+            createPacmanDots(gameBoard);
+            
+            board.appendChild(gameBoard);
+            
+            // 添加键盘控制
+            document.addEventListener('keydown', handlePacmanKeyPress);
+            
+            // 开始游戏循环
+            startPacmanGameLoop();
+            
+            // 更新游戏说明
+            document.getElementById('gameDescription').innerHTML = 
+                '使用方向键控制青铜小人移动，收集所有文物豆子，避开幽灵！';
+        }
+
+        // 创建迷宫
+        function createMaze(board) {
+            // 简化的迷宫布局 (0=空地, 1=墙)
+            const maze = [
+                [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],
+                [1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1],
+                [1,0,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,1,0,1],
+                [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+                [1,0,1,1,0,1,0,1,1,1,1,1,0,1,0,1,1,1,0,1],
+                [1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1],
+                [1,1,1,1,0,1,1,1,0,1,0,1,1,1,0,1,1,1,1,1],
+                [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+                [1,0,1,1,0,1,1,1,1,0,1,1,1,1,0,1,1,1,0,1],
+                [1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1],
+                [1,1,0,1,0,1,0,1,1,1,1,1,0,1,0,1,0,1,1,1],
+                [1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0,1],
+                [1,0,1,1,1,1,1,1,0,1,0,1,1,1,1,1,1,1,0,1],
+                [1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1],
+                [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+            ];
+            
+            // 创建墙壁
+            for (let y = 0; y < maze.length; y++) {
+                for (let x = 0; x < maze[y].length; x++) {
+                    if (maze[y][x] === 1) {
+                        const wall = document.createElement('div');
+                        wall.className = 'wall';
+                        wall.style.left = (x * 20) + 'px';
+                        wall.style.top = (y * 20) + 'px';
+                        wall.style.width = '20px';
+                        wall.style.height = '20px';
+                        board.appendChild(wall);
+                        pacmanGame.walls.push({x, y});
+                    }
+                }
+            }
+        }
+
+        // 创建玩家
+        function createPacmanPlayer(board) {
+            const player = document.createElement('div');
+            player.className = 'bronze-man';
+            player.id = 'pacmanPlayer';
+            player.style.left = (pacmanGame.player.x * 20) + 'px';
+            player.style.top = (pacmanGame.player.y * 20) + 'px';
+            
+            // 创建青铜小人身体
+            const body = document.createElement('div');
+            body.className = 'bronze-man-body';
+            
+            // 创建青铜小人头部
+            const head = document.createElement('div');
+            head.className = 'bronze-man-head';
+            
+            // 创建青铜小人眼睛
+            const leftEye = document.createElement('div');
+            leftEye.className = 'bronze-man-eye left';
+            
+            const rightEye = document.createElement('div');
+            rightEye.className = 'bronze-man-eye right';
+            
+            // 组装青铜小人
+            head.appendChild(leftEye);
+            head.appendChild(rightEye);
+            player.appendChild(body);
+            player.appendChild(head);
+            
+            board.appendChild(player);
+        }
+
+        // 创建幽灵
+        function createPacmanGhosts(board) {
+            const ghostColors = ['red', 'pink', 'cyan', 'orange'];
+            const ghostPositions = [
+                { x: 9, y: 7 },
+                { x: 10, y: 7 },
+                { x: 9, y: 8 },
+                { x: 10, y: 8 }
+            ];
+            
+            ghostPositions.forEach((pos, index) => {
+                const ghost = document.createElement('div');
+                ghost.className = 'ghost';
+                ghost.id = `ghost${index}`;
+                ghost.style.left = (pos.x * 20) + 'px';
+                ghost.style.top = (pos.y * 20) + 'px';
+                ghost.style.backgroundColor = ghostColors[index];
+                
+                pacmanGame.ghosts.push({
+                    element: ghost,
+                    x: pos.x,
+                    y: pos.y,
+                    direction: ['up', 'down', 'left', 'right'][Math.floor(Math.random() * 4)],
+                    color: ghostColors[index],
+                    scared: false
+                });
+                
+                board.appendChild(ghost);
+            });
+        }
+
+        // 创建豆子和能量豆
+        function createPacmanDots(board) {
+            for (let y = 1; y < 14; y++) {
+                for (let x = 1; x < 19; x++) {
+                    // 只在空地上创建豆子
+                    if (isWall(x, y)) continue;
+                    
+                    // 随机创建能量豆 (10%概率)
+                    if (Math.random() < 0.1 && !(x === 1 && y === 1)) {
+                        const powerPellet = document.createElement('div');
+                        powerPellet.className = 'power-pellet';
+                        powerPellet.style.left = (x * 20 + 4) + 'px';
+                        powerPellet.style.top = (y * 20 + 4) + 'px';
+                        board.appendChild(powerPellet);
+                        
+                        pacmanGame.powerPellets.push({ x, y, element: powerPellet });
+                    } else {
+                        const dot = document.createElement('div');
+                        dot.className = 'dot';
+                        dot.style.left = (x * 20 + 7) + 'px';
+                        dot.style.top = (y * 20 + 7) + 'px';
+                        board.appendChild(dot);
+                        
+                        pacmanGame.dots.push({ x, y, element: dot });
+                    }
+                }
+            }
+        }
+
+        // 检查是否是墙
+        function isWall(x, y) {
+            return pacmanGame.walls.some(wall => wall.x === x && wall.y === y);
+        }
+
+        // 处理键盘控制
+        function handlePacmanKeyPress(e) {
+            if (pacmanGame.gameOver) return;
+            
+            let newDirection = pacmanGame.player.direction;
+            
+            switch(e.key) {
+                case 'ArrowUp':
+                    newDirection = 'up';
+                    break;
+                case 'ArrowDown':
+                    newDirection = 'down';
+                    break;
+                case 'ArrowLeft':
+                    newDirection = 'left';
+                    break;
+                case 'ArrowRight':
+                    newDirection = 'right';
+                    break;
+                default:
+                    return;
+            }
+            
+            // 检查是否可以朝这个方向移动
+            if (canMovePacman(pacmanGame.player.x, pacmanGame.player.y, newDirection)) {
+                pacmanGame.player.direction = newDirection;
+            }
+        }
+
+        // 检查吃豆人是否可以移动
+        function canMovePacman(x, y, direction) {
+            let newX = x;
+            let newY = y;
+            
+            switch(direction) {
+                case 'up':
+                    newY--;
+                    break;
+                case 'down':
+                    newY++;
+                    break;
+                case 'left':
+                    newX--;
+                    break;
+                case 'right':
+                    newX++;
+                    break;
+            }
+            
+            // 检查边界
+            if (newX < 0 || newX >= 20 || newY < 0 || newY >= 15) return false;
+            
+            // 检查是否撞墙
+            return !isWall(newX, newY);
+        }
+
+        // 开始吃豆人游戏循环
+        function startPacmanGameLoop() {
+            const gameLoop = setInterval(() => {
+                if (pacmanGame.gameOver) {
+                    clearInterval(gameLoop);
+                    return;
+                }
+                
+                // 移动玩家
+                movePacmanPlayer();
+                
+                // 移动幽灵
+                movePacmanGhosts();
+                
+                // 检查豆子碰撞
+                checkPacmanDotCollision();
+                
+                // 检查能量豆碰撞
+                checkPacmanPowerPelletCollision();
+                
+                // 检查幽灵碰撞
+                checkPacmanGhostCollision();
+                
+                // 检查是否通关
+                checkPacmanLevelComplete();
+            }, 200);
+        }
+
+        // 移动玩家
+        function movePacmanPlayer() {
+            const player = document.getElementById('pacmanPlayer');
+            const direction = pacmanGame.player.direction;
+            
+            if (canMovePacman(pacmanGame.player.x, pacmanGame.player.y, direction)) {
+                switch(direction) {
+                    case 'up':
+                        pacmanGame.player.y--;
+                        break;
+                    case 'down':
+                        pacmanGame.player.y++;
+                        break;
+                    case 'left':
+                        pacmanGame.player.x--;
+                        break;
+                    case 'right':
+                        pacmanGame.player.x++;
+                        break;
+                }
+                
+                player.style.left = (pacmanGame.player.x * 20) + 'px';
+                player.style.top = (pacmanGame.player.y * 20) + 'px';
+                
+                // 更新玩家方向
+                updatePacmanDirection(player, direction);
+            }
+        }
+
+        // 更新玩家方向
+        function updatePacmanDirection(player, direction) {
+            player.style.transform = '';
+            switch(direction) {
+                case 'up':
+                    player.style.transform = 'rotate(-90deg)';
+                    break;
+                case 'down':
+                    player.style.transform = 'rotate(90deg)';
+                    break;
+                case 'left':
+                    player.style.transform = 'rotate(180deg)';
+                    break;
+                case 'right':
+                    player.style.transform = 'rotate(0deg)';
+                    break;
+            }
+        }
+
+        // 移动幽灵
+        function movePacmanGhosts() {
+            pacmanGame.ghosts.forEach(ghost => {
+                // 如果幽灵处于惊吓状态，随机移动
+                if (ghost.scared) {
+                    const directions = ['up', 'down', 'left', 'right'];
+                    const randomDirection = directions[Math.floor(Math.random() * directions.length)];
+                    
+                    if (canMovePacman(ghost.x, ghost.y, randomDirection)) {
+                        ghost.direction = randomDirection;
+                    }
+                }
+                
+                let newX = ghost.x;
+                let newY = ghost.y;
+                
+                switch(ghost.direction) {
+                    case 'up':
+                        newY--;
+                        break;
+                    case 'down':
+                        newY++;
+                        break;
+                    case 'left':
+                        newX--;
+                        break;
+                    case 'right':
+                        newX++;
+                        break;
+                }
+                
+                // 检查是否可以移动
+                if (canMovePacman(newX, newY, ghost.direction)) {
+                    ghost.x = newX;
+                    ghost.y = newY;
+                    ghost.element.style.left = (newX * 20) + 'px';
+                    ghost.element.style.top = (newY * 20) + 'px';
+                } else {
+                    // 如果不能移动，随机选择新方向
+                    const directions = ['up', 'down', 'left', 'right'];
+                    const newDirection = directions[Math.floor(Math.random() * directions.length)];
+                    
+                    if (canMovePacman(ghost.x, ghost.y, newDirection)) {
+                        ghost.direction = newDirection;
+                    }
+                }
+                
+                // 更新幽灵颜色（如果处于惊吓状态）
+                if (ghost.scared) {
+                    ghost.element.style.backgroundColor = 'blue';
+                } else {
+                    ghost.element.style.backgroundColor = ghost.color;
+                }
+            });
+        }
+
+        // 检查豆子碰撞
+        function checkPacmanDotCollision() {
+            for (let i = 0; i < pacmanGame.dots.length; i++) {
+                const dot = pacmanGame.dots[i];
+                if (dot.x === pacmanGame.player.x && dot.y === pacmanGame.player.y) {
+                    // 移除豆子
+                    dot.element.remove();
+                    pacmanGame.dots.splice(i, 1);
+                    
+                    // 增加分数
+                    pacmanGame.score += 10;
+                    document.getElementById('score').textContent = pacmanGame.score;
+                    
+                    // 每得100分解锁一件文物
+                    if (pacmanGame.score % 100 === 0 && pacmanGame.artifactsUnlocked < 5) {
+                        pacmanGame.artifactsUnlocked++;
+                        document.getElementById('artifactsUnlocked').textContent = `${pacmanGame.artifactsUnlocked}/5`;
+                        alert(`恭喜！你解锁了第${pacmanGame.artifactsUnlocked}件三星堆文物！`);
+                    }
+                    
+                    break;
+                }
+            }
+        }
+
+        // 检查能量豆碰撞
+        function checkPacmanPowerPelletCollision() {
+            for (let i = 0; i < pacmanGame.powerPellets.length; i++) {
+                const pellet = pacmanGame.powerPellets[i];
+                if (pellet.x === pacmanGame.player.x && pellet.y === pacmanGame.player.y) {
+                    // 移除能量豆
+                    pellet.element.remove();
+                    pacmanGame.powerPellets.splice(i, 1);
+                    
+                    // 进入能量模式
+                    activatePowerMode();
+                    
+                    break;
+                }
+            }
+        }
+
+        // 激活能量模式
+        function activatePowerMode() {
+            pacmanGame.powerMode = true;
+            
+            // 将所有幽灵变为惊吓状态
+            pacmanGame.ghosts.forEach(ghost => {
+                ghost.scared = true;
+                ghost.element.style.backgroundColor = 'blue';
+            });
+            
+            // 设置能量模式计时器
+            if (pacmanGame.powerModeTimer) {
+                clearTimeout(pacmanGame.powerModeTimer);
+            }
+            
+            pacmanGame.powerModeTimer = setTimeout(() => {
+                pacmanGame.powerMode = false;
+                pacmanGame.ghosts.forEach(ghost => {
+                    ghost.scared = false;
+                    ghost.element.style.backgroundColor = ghost.color;
+                });
+            }, 5000); // 5秒能量模式
+        }
+
+        // 检查幽灵碰撞
+        function checkPacmanGhostCollision() {
+            pacmanGame.ghosts.forEach(ghost => {
+                if (ghost.x === pacmanGame.player.x && ghost.y === pacmanGame.player.y) {
+                    if (ghost.scared) {
+                        // 吃掉惊吓的幽灵
+                        ghost.x = 9 + Math.floor(Math.random() * 2);
+                        ghost.y = 7 + Math.floor(Math.random() * 2);
+                        ghost.element.style.left = (ghost.x * 20) + 'px';
+                        ghost.element.style.top = (ghost.y * 20) + 'px';
+                        ghost.scared = false;
+                        ghost.element.style.backgroundColor = ghost.color;
+                        
+                        // 增加分数
+                        pacmanGame.score += 50;
+                        document.getElementById('score').textContent = pacmanGame.score;
+                    } else {
+                        // 被幽灵抓住，游戏结束
+                        pacmanGame.gameOver = true;
+                        alert('游戏结束！你被幽灵抓住了！');
+                    }
+                }
+            });
+        }
+
+        // 检查是否通关
+        function checkPacmanLevelComplete() {
+            if (pacmanGame.dots.length === 0 && pacmanGame.powerPellets.length === 0) {
+                pacmanGame.level++;
+                document.getElementById('level').textContent = pacmanGame.level;
+                alert(`恭喜！你通过了第${pacmanGame.level-1}关！`);
+                
+                // 重置玩家和幽灵位置
+                pacmanGame.player.x = 1;
+                pacmanGame.player.y = 1;
+                document.getElementById('pacmanPlayer').style.left = '20px';
+                document.getElementById('pacmanPlayer').style.top = '20px';
+                
+                pacmanGame.ghosts.forEach((ghost, index) => {
+                    ghost.x = 9 + (index % 2);
+                    ghost.y = 7 + Math.floor(index / 2);
+                    ghost.element.style.left = (ghost.x * 20) + 'px';
+                    ghost.element.style.top = (ghost.y * 20) + 'px';
+                });
+                
+                // 重新创建豆子和能量豆
+                createPacmanDots(document.getElementById('pacmanBoard'));
+            }
+        }
+
+        // 横版跑酷游戏变量
+        let runnerGame = {
+            player: { x: 100, y: 0, jumping: false, velocityY: 0 },
+            obstacles: [],
+            artifacts: [],
+            score: 0,
+            artifactsUnlocked: 0,
+            gameOver: false,
+            gameSpeed: 3,
+            gravity: 0.5,
+            gameTimer: null,
+            lastObstacleTime: 0,
+            lastArtifactTime: 0
+        };
+
+        // 初始化横版跑酷游戏
+        function initRunnerGame(board) {
+            board.innerHTML = '';
+            runnerGame = {
+                player: { x: 100, y: 0, jumping: false, velocityY: 0 },
+                obstacles: [],
+                artifacts: [],
+                score: 0,
+                artifactsUnlocked: 0,
+                gameOver: false,
+                gameSpeed: 3,
+                gravity: 0.5,
+                gameTimer: null,
+                lastObstacleTime: 0,
+                lastArtifactTime: 0
+            };
+            
+            const gameContainer = document.createElement('div');
+            gameContainer.className = 'runner-container';
+            gameContainer.id = 'runnerContainer';
+            
+            // 创建地面
+            const ground = document.createElement('div');
+            ground.className = 'ground';
+            gameContainer.appendChild(ground);
+            
+            // 创建玩家
+            const player = document.createElement('div');
+            player.className = 'runner-player';
+            player.id = 'runnerPlayer';
+            
+            // 创建青铜小人身体
+            const body = document.createElement('div');
+            body.className = 'runner-player-body';
+            
+            // 创建青铜小人头部
+            const head = document.createElement('div');
+            head.className = 'runner-player-head';
+            
+            // 创建青铜小人眼睛
+            const leftEye = document.createElement('div');
+            leftEye.className = 'runner-player-eye left';
+            
+            const rightEye = document.createElement('div');
+            rightEye.className = 'runner-player-eye right';
+            
+            // 组装青铜小人
+            head.appendChild(leftEye);
+            head.appendChild(rightEye);
+            player.appendChild(body);
+            player.appendChild(head);
+            
+            gameContainer.appendChild(player);
+            
+            // 创建云朵
+            createClouds(gameContainer);
+            
+            board.appendChild(gameContainer);
+            
+            // 添加键盘控制
+            document.addEventListener('keydown', handleRunnerKeyPress);
+            
+            // 开始游戏循环
+            startRunnerGameLoop();
+            
+            // 更新游戏说明
+            document.getElementById('gameDescription').innerHTML = 
+                '按空格键跳跃躲避障碍物，收集文物获得额外奖励！';
+        }
+
+        // 创建云朵
+        function createClouds(container) {
+            for (let i = 0; i < 5; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'cloud';
+                const size = Math.random() * 30 + 20;
+                cloud.style.width = size + 'px';
+                cloud.style.height = size + 'px';
+                cloud.style.top = Math.random() * 100 + 'px';
+                cloud.style.left = Math.random() * 600 + 'px';
+                container.appendChild(cloud);
+            }
+        }
+
+        // 处理键盘控制
+        function handleRunnerKeyPress(e) {
+            if (e.code === 'Space' && !runnerGame.player.jumping && !runnerGame.gameOver) {
+                runnerGame.player.jumping = true;
+                runnerGame.player.velocityY = -12;
+            }
+        }
+
+        // 开始跑酷游戏循环
+        function startRunnerGameLoop() {
+            runnerGame.gameTimer = setInterval(() => {
+                if (runnerGame.gameOver) {
+                    clearInterval(runnerGame.gameTimer);
+                    return;
+                }
+                
+                // 更新玩家位置
+                updateRunnerPlayer();
+                
+                // 生成障碍物和文物
+                generateRunnerObstacles();
+                generateRunnerArtifacts();
+                
+                // 移动障碍物和文物
+                moveRunnerObstacles();
+                moveRunnerArtifacts();
+                
+                // 检查碰撞
+                checkRunnerCollisions();
+                
+                // 增加分数
+                runnerGame.score += 1;
+                document.getElementById('score').textContent = runnerGame.score;
+                
+                // 每得100分解锁一件文物
+                if (runnerGame.score % 100 === 0 && runnerGame.artifactsUnlocked < 5) {
+                    runnerGame.artifactsUnlocked++;
+                    document.getElementById('artifactsUnlocked').textContent = `${runnerGame.artifactsUnlocked}/5`;
+                    alert(`恭喜！你解锁了第${runnerGame.artifactsUnlocked}件三星堆文物！`);
+                }
+                
+                // 每500分增加游戏速度
+                if (runnerGame.score % 500 === 0) {
+                    runnerGame.gameSpeed += 0.5;
+                }
+            }, 16); // 大约60fps
+        }
+
+        // 更新玩家位置
+        function updateRunnerPlayer() {
+            const player = document.getElementById('runnerPlayer');
+            
+            // 应用重力
+            runnerGame.player.velocityY += runnerGame.gravity;
+            runnerGame.player.y += runnerGame.player.velocityY;
+            
+            // 检查是否落地
+            if (runnerGame.player.y > 0) {
+                runnerGame.player.y = 0;
+                runnerGame.player.velocityY = 0;
+                runnerGame.player.jumping = false;
+            }
+            
+            player.style.bottom = (40 + runnerGame.player.y) + 'px';
+        }
+
+        // 生成障碍物
+        function generateRunnerObstacles() {
+            const currentTime = Date.now();
+            if (currentTime - runnerGame.lastObstacleTime > 1500) { // 每1.5秒生成一个障碍物
+                const obstacle = document.createElement('div');
+                obstacle.className = 'obstacle';
+                
+                // 随机选择障碍物类型
+                if (Math.random() > 0.5) {
+                    obstacle.classList.add('tall');
+                } else {
+                    obstacle.classList.add('wide');
+                }
+                
+                obstacle.style.right = '0px';
+                document.getElementById('runnerContainer').appendChild(obstacle);
+                
+                runnerGame.obstacles.push({
+                    element: obstacle,
+                    x: 600,
+                    type: obstacle.classList.contains('tall') ? 'tall' : 'wide'
+                });
+                
+                runnerGame.lastObstacleTime = currentTime;
+            }
+        }
+
+        // 生成文物
+        function generateRunnerArtifacts() {
+            const currentTime = Date.now();
+            if (currentTime - runnerGame.lastArtifactTime > 3000) { // 每3秒生成一个文物
+                const artifact = document.createElement('div');
+                artifact.className = 'artifact';
+                artifact.style.right = '0px';
+                artifact.style.bottom = (Math.random() * 100 + 60) + 'px';
+                document.getElementById('runnerContainer').appendChild(artifact);
+                
+                runnerGame.artifacts.push({
+                    element: artifact,
+                    x: 600,
+                    y: parseInt(artifact.style.bottom)
+                });
+                
+                runnerGame.lastArtifactTime = currentTime;
+            }
+        }
+
+        // 移动障碍物
+        function moveRunnerObstacles() {
+            for (let i = runnerGame.obstacles.length - 1; i >= 0; i--) {
+                const obstacle = runnerGame.obstacles[i];
+                obstacle.x -= runnerGame.gameSpeed;
+                obstacle.element.style.right = (600 - obstacle.x) + 'px';
+                
+                // 移除超出屏幕的障碍物
+                if (obstacle.x < -50) {
+                    obstacle.element.remove();
+                    runnerGame.obstacles.splice(i, 1);
+                }
+            }
+        }
+
+        // 移动文物
+        function moveRunnerArtifacts() {
+            for (let i = runnerGame.artifacts.length - 1; i >= 0; i--) {
+                const artifact = runnerGame.artifacts[i];
+                artifact.x -= runnerGame.gameSpeed;
+                artifact.element.style.right = (600 - artifact.x) + 'px';
+                
+                // 移除超出屏幕的文物
+                if (artifact.x < -50) {
+                    artifact.element.remove();
+                    runnerGame.artifacts.splice(i, 1);
+                }
+            }
+        }
+
+        // 检查碰撞
+        function checkRunnerCollisions() {
+            const playerX = runnerGame.player.x;
+            const playerY = runnerGame.player.y;
+            const playerWidth = 30;
+            const playerHeight = 50;
+            
+            // 检查障碍物碰撞
+            for (let i = 0; i < runnerGame.obstacles.length; i++) {
+                const obstacle = runnerGame.obstacles[i];
+                const obstacleWidth = obstacle.type === 'tall' ? 20 : 40;
+                const obstacleHeight = obstacle.type === 'tall' ? 60 : 30;
+                
+                if (playerX < obstacle.x + obstacleWidth &&
+                    playerX + playerWidth > obstacle.x &&
+                    playerY < obstacleHeight &&
+                    playerY + playerHeight > 0) {
+                    
+                    // 碰撞发生，游戏结束
+                    runnerGame.gameOver = true;
+                    alert('游戏结束！你撞到了障碍物！');
+                    return;
+                }
+            }
+            
+            // 检查文物碰撞
+            for (let i = runnerGame.artifacts.length - 1; i >= 0; i--) {
+                const artifact = runnerGame.artifacts[i];
+                const artifactSize = 20;
+                
+                if (playerX < artifact.x + artifactSize &&
+                    playerX + playerWidth > artifact.x &&
+                    playerY < artifact.y + artifactSize &&
+                    playerY + playerHeight > artifact.y) {
+                    
+                    // 收集文物
+                    artifact.element.remove();
+                    runnerGame.artifacts.splice(i, 1);
+                    
+                    // 增加分数
+                    runnerGame.score += 50;
+                    document.getElementById('score').textContent = runnerGame.score;
+                }
+            }
+        }
+
+        // 打开登录模态框
+        loginBtn.addEventListener('click', () => {
+            authModal.style.display = 'flex';
+            authModalTitle.textContent = '用户登录';
+            loginForm.style.display = 'flex';
+            registerForm.style.display = 'none';
+            
+            // 设置标签页激活状态
+            formTabs.forEach(tab => {
+                if (tab.getAttribute('data-form') === 'login') {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+        });
+
+        // 打开注册模态框
+        registerBtn.addEventListener('click', () => {
+            authModal.style.display = 'flex';
+            authModalTitle.textContent = '用户注册';
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'flex';
+            
+            // 设置标签页激活状态
+            formTabs.forEach(tab => {
+                if (tab.getAttribute('data-form') === 'register') {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+        });
+
+        // 创作者中心登录按钮
+        document.getElementById('creatorLoginBtn').addEventListener('click', () => {
+            authModal.style.display = 'flex';
+        });
+
+        // UGC模块登录按钮
+        document.getElementById('ugcLoginBtn').addEventListener('click', () => {
+            authModal.style.display = 'flex';
+        });
+
+        // 关闭模态框
+        closeModal.addEventListener('click', () => {
+            authModal.style.display = 'none';
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                authModal.style.display = 'none';
+            }
+            if (e.target === document.getElementById('workDetailModal')) {
+                document.getElementById('workDetailModal').style.display = 'none';
+            }
+        });
+
+        // 关闭作品详情模态框
+        document.getElementById('closeWorkDetail').addEventListener('click', () => {
+            document.getElementById('workDetailModal').style.display = 'none';
+        });
+
+        // 下载作品
+        document.getElementById('downloadWork').addEventListener('click', () => {
+            alert('下载功能需要后端支持，当前为演示版本');
+        });
+
+        // 表单标签页切换
+        formTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const formType = this.getAttribute('data-form');
+                
+                // 更新标签页激活状态
+                formTabs.forEach(t => {
+                    t.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // 显示对应的表单
+                if (formType === 'login') {
+                    loginForm.style.display = 'flex';
+                    registerForm.style.display = 'none';
+                    authModalTitle.textContent = '用户登录';
+                } else {
+                    loginForm.style.display = 'none';
+                    registerForm.style.display = 'flex';
+                    authModalTitle.textContent = '用户注册';
+                }
+            });
+        });
+
+        // 登录操作
+        doLogin.addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                alert('请输入用户名和密码！');
+                return;
+            }
+            
+            // 查找用户
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                // 登录成功
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // 更新今日用户数
+                if (!user.loggedToday) {
+                    stats.todayUsers++;
+                    user.loggedToday = true;
+                    localStorage.setItem('users', JSON.stringify(users));
+                    localStorage.setItem('stats', JSON.stringify(stats));
+                }
+                
+                // 更新UI
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userInfo.style.display = 'flex';
+                usernameDisplay.textContent = currentUser.username;
+                userAvatar.textContent = currentUser.username.charAt(0);
+                
+                // 更新创作者中心和UGC模块内容
+                document.getElementById('creatorLoginPrompt').style.display = 'none';
+                document.getElementById('creatorContent').style.display = 'block';
+                document.getElementById('ugcLoginPrompt').style.display = 'none';
+                document.getElementById('ugcContent').style.display = 'grid';
+                
+                // 加载创作者中心的作品
+                loadWorks();
+                
+                // 关闭模态框
+                authModal.style.display = 'none';
+                
+                // 更新统计面板
+                updateStats();
+                
+                alert('登录成功！');
+            } else {
+                alert('用户名或密码错误！');
+            }
+        });
+
+        // 注册操作
+        doRegister.addEventListener('click', () => {
+            const username = document.getElementById('reg-username').value;
+            const password = document.getElementById('reg-password').value;
+            const passwordConfirm = document.getElementById('reg-password-confirm').value;
+            
+            if (!username || !password || !passwordConfirm) {
+                alert('请填写所有字段！');
+                return;
+            }
+            
+            if (password !== passwordConfirm) {
+                alert('两次输入的密码不一致！');
+                return;
+            }
+            
+            // 检查用户名是否已存在
+            if (users.find(u => u.username === username)) {
+                alert('用户名已存在！');
+                return;
+            }
+            
+            // 创建新用户
+            const newUser = {
+                username,
+                password,
+                registeredAt: new Date().toISOString(),
+                loggedToday: true
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // 更新统计
+            stats.todayUsers++;
+            stats.totalUsers++;
+            localStorage.setItem('stats', JSON.stringify(stats));
+            
+            alert('注册成功！请登录。');
+            
+            // 切换到登录表单
+            formTabs.forEach(tab => {
+                if (tab.getAttribute('data-form') === 'login') {
+                    tab.click();
+                }
+            });
+            
+            // 清空注册表单
+            document.getElementById('reg-username').value = '';
+            document.getElementById('reg-password').value = '';
+            document.getElementById('reg-password-confirm').value = '';
+        });
+
+        // 提交作品
+        document.getElementById('submitWork').addEventListener('click', () => {
+            const title = document.getElementById('work-title').value;
+            const type = document.getElementById('work-type').value;
+            const description = document.getElementById('work-description').value;
+            const file = document.getElementById('work-file').files[0];
+            
+            if (!title || !description) {
+                alert('请填写作品标题和描述！');
+                return;
+            }
+            
+            if (!file) {
+                alert('请选择要上传的文件！');
+                return;
+            }
+            
+            // 创建新作品
+            const newWork = {
+                id: Date.now(),
+                title,
+                type,
+                description,
+                author: currentUser.username,
+                createdAt: new Date().toISOString(),
+                file: file.name
+            };
+            
+            works.push(newWork);
+            localStorage.setItem('works', JSON.stringify(works));
+            
+            // 更新统计
+            stats.todayWorks++;
+            stats.totalWorks++;
+            localStorage.setItem('stats', JSON.stringify(stats));
+            
+            // 清空表单
+            document.getElementById('work-title').value = '';
+            document.getElementById('work-description').value = '';
+            document.getElementById('work-file').value = '';
+            
+            // 更新作品列表
+            loadWorks();
+            
+            // 更新统计面板
+            updateStats();
+            
+            alert('作品上传成功！');
+        });
+
+        // 返回游戏列表
+        document.getElementById('backToGames').addEventListener('click', () => {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('games').classList.add('active');
+            
+            // 停止游戏计时器
+            if (runnerGame.gameTimer) {
+                clearInterval(runnerGame.gameTimer);
+            }
+        });
+
+        // 重新开始游戏
+        document.getElementById('restartGame').addEventListener('click', () => {
+            const currentGame = document.getElementById('gameTitle').textContent;
+            let gameType = '';
+            
+            if (currentGame === '青铜面具挖掘') {
+                gameType = 'mine';
+            } else if (currentGame === '古蜀勇士闯关') {
+                gameType = 'pacman';
+            } else if (currentGame === '青铜勇士跑酷') {
+                gameType = 'runner';
+            }
+            
+            if (gameType) {
+                startGame(gameType);
+            }
+        });
+
+        // 搜索功能
+        const searchInputs = document.querySelectorAll('.search-box input');
+        const searchButtons = document.querySelectorAll('.search-box button');
+        
+        searchButtons.forEach((button, index) => {
+            button.addEventListener('click', () => {
+                const searchTerm = searchInputs[index].value.trim();
+                if(searchTerm) {
+                    alert(`搜索: ${searchTerm} - 此功能需后端支持`);
+                } else {
+                    alert('请输入搜索关键词');
+                }
+            });
+        });
+        
+        // 回车键搜索
+        searchInputs.forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if(e.key === 'Enter') {
+                    const searchTerm = input.value.trim();
+                    if(searchTerm) {
+                        alert(`搜索: ${searchTerm} - 此功能需后端支持`);
+                    } else {
+                        alert('请输入搜索关键词');
+                    }
+                }
+            });
+        });
+
+        // 初始化页面
+        initPage();
+    </script>
+</body>
+</html>
